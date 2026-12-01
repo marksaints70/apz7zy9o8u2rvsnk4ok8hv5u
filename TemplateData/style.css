@@ -1,0 +1,78 @@
+/* Tileroute: tela verticale (9:16) al centro della finestra sul PC, a tutta finestra sul telefono. */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #2c2c2a;
+}
+
+#frame {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 100vh;
+  height: 100dvh;
+  aspect-ratio: 9 / 16;
+  max-width: 100vw;
+  background: #f4f1ea;
+}
+
+body.mobile #frame {
+  top: 0;
+  left: 0;
+  transform: none;
+  width: 100vw;
+  height: 100dvh;
+  aspect-ratio: auto;
+  max-width: none;
+}
+
+#unity-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+#loading {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 50%;
+}
+
+#bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #d6d1c4;
+  overflow: hidden;
+}
+
+#fill {
+  width: 0;
+  height: 100%;
+  background: #3b6d11;
+}
+
+#message {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 8px;
+  font: 14px system-ui, sans-serif;
+}
+
+#message .warning {
+  background: #fac775;
+  padding: 8px;
+  margin-bottom: 4px;
+}
+
+#message .error {
+  background: #e24b4a;
+  color: #fff;
+  padding: 8px;
+}

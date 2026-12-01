@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Tileroute</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <!-- Tileroute (1/12/2026): modello di pagina del gioco. Tela verticale al centro sul PC, a tutta finestra sul
+         telefono; salvataggi persistenti (autoSyncPersistentDataPath). Basato sul modello Default di Unity 6.6. -->
+    <div id="frame">
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="loading"><div id="bar"><div id="fill"></div></div></div>
+      <div id="message"></div>
+    </div>
+    <script>
+      const canvas = document.querySelector("#unity-canvas");
+      const message = document.querySelector("#message");
+
+      function showBanner(msg, type) {
+        const div = document.createElement("div");
+        div.textContent = msg;
+        div.className = type === "error" ? "error" : "warning";
+        message.appendChild(div);
+        if (type !== "error") setTimeout(() => div.remove(), 5000);
+      }
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent))
+        document.body.classList.add("mobile");
+
+      const buildUrl = "Build";
+      const config = {
+        arguments: [],
+        dataUrl: buildUrl + "/web_tester.data.unityweb",
+        frameworkUrl: buildUrl + "/web_tester.framework.js.unityweb",
+        codeUrl: buildUrl + "/web_tester.wasm.unityweb",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Tileroute",
+        productName: "Tileroute",
+        productVersion: "0.1",
+        showBanner: showBanner,
+        // Progressi, valutazioni e impostazioni restano fra una visita e l'altra (nel browser, IndexedDB).
+        autoSyncPersistentDataPath: true,
+      };
+
+      const script = document.createElement("script");
+      script.src = buildUrl + "/web_tester.loader.js";
+      script.onload = () => {
+        const loading = document.querySelector("#loading");
+        const fill = document.querySelector("#fill");
+        createUnityInstance(canvas, config, (progress) => {
+          fill.style.width = 100 * progress + "%";
+        }).then(() => {
+          loading.style.display = "none";
+        }).catch((msg) => {
+          showBanner(String(msg), "error");
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
